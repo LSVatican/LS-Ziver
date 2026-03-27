@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS Ziver</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- JSZip & FileSaver Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1 class="glow-text">LS Ziver</h1>
+            <p class="version">v1.2.5 - Final Edition</p>
+            <span class="watermark">by LS Vatican</span>
+        </header>
+
+        <div class="toolbar">
+            <button onclick="openModal('folder')">+ Folder</button>
+            <button onclick="openModal('file')">+ File</button>
+            <button onclick="triggerUpload()">↑ Unggah</button>
+            <input type="file" id="fileInput" class="hidden" onchange="handleUpload(this)">
+            <button id="backBtn" class="hidden" onclick="goBack()">⬅ Kembali</button>
+        </div>
+
+        <div class="path-display">Lokasi: <span id="currentPath">/root</span></div>
+
+        <div id="fileList" class="file-grid">
+            <!-- Daftar file/folder akan muncul di sini -->
+        </div>
+    </div>
+
+    <!-- Modal Input (Tambah/Edit) -->
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="glow-text">Edit Item</h3>
+            <input type="text" id="itemName" placeholder="Nama file/folder...">
+            <textarea id="fileContent" class="hidden" placeholder="Isi teks file panjang di sini..."></textarea>
+            <div class="modal-buttons">
+                <button onclick="closeModal()" class="btn-cancel">Batal</button>
+                <button id="confirmBtn" class="btn-confirm">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Set Sandi ZIP -->
+    <div id="zipModal" class="modal">
+        <div class="modal-content" style="border-color: #00ffcc;">
+            <h3 class="glow-text" style="color: #00ffcc; text-shadow: 0 0 10px #00ffcc;">Set Sandi ZIP</h3>
+            <p style="font-size: 0.7rem; color: #00ffcc;">Sandi ini akan mengunci file saat diunduh.</p>
+            <input type="password" id="zipPassInput" placeholder="Sandi (Opsional)">
+            <div class="modal-buttons">
+                <button onclick="closeZipModal()" class="btn-cancel">Batal</button>
+                <button id="confirmZipBtn" class="btn-confirm">Buat ZIP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Unlock Password (Saat Unduh) -->
+    <div id="unlockModal" class="modal">
+        <div class="modal-content" style="border-color: #ff007f;">
+            <h3 class="glow-text">Akses Terkunci</h3>
+            <p style="font-size: 0.8rem;">Masukkan sandi untuk mengunduh:</p>
+            <input type="password" id="unlockPassInput" placeholder="Sandi...">
+            <div class="modal-buttons">
+                <button onclick="closeUnlockModal()" class="btn-cancel">Batal</button>
+                <button id="confirmUnlockBtn" class="btn-confirm">Buka & Unduh</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
